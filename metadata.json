@@ -1,0 +1,6 @@
+{
+  "name": "HisabBook",
+  "description": "Personal expense, daily vendor ledger, monthly billing, and payment tracking application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
