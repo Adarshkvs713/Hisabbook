@@ -28,7 +28,7 @@
 },
 {
 "name": "Build Debug APK",
-"run": "if [ -f ./gradlew ]; then chmod +x ./gradlew && ./gradlew assembleDebug; else gradle assembleDebug; fi"
+"run": "SP=(grep -oP 'storePassword\\s*[=(]\\s*\"\\K[^\"]+' app/build.gradle.kts \vert{} head -n 1 \vert{}\vert{} true); SP={SP:-android}; KA=(grep -oP 'keyAlias\\s*[=(]\\s*\"\\K[^\"]+' app/build.gradle.kts \vert{} head -n 1 \vert{}\vert{} true); KA={KA:-androiddebugkey}; KP=(grep -oP 'keyPassword\\s*[=(]\\s*\"\\K[^\"]+' app/build.gradle.kts \vert{} head -n 1 \vert{}\vert{} true); KP={KP:-android}; if [ ! -f debug.keystore ]; then keytool -genkeypair -keystore debug.keystore -storepass "$SP" -alias "$KA" -keypass "$KP" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"; fi && if [ -f ./gradlew ]; then chmod +x ./gradlew && ./gradlew assembleDebug; else gradle assembleDebug; fi"
 },
 {
 "name": "Upload HisabBook APK",
