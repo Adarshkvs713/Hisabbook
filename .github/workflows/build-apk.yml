@@ -32,7 +32,7 @@
 },
 {
 "name": "Build Debug APK",
-"run": "chmod +x ./gradlew && ./gradlew assembleDebug"
+"run": "gradle assembleDebug"
 },
 {
 "name": "Upload HisabBook APK",
