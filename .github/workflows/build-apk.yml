@@ -1,48 +1,55 @@
 {
-"name": "Build HisabBook APK",
-"on": {
-"push": {
-"branches": ["main", "master"]
-},
-"workflow_dispatch": {}
-},
-"jobs": {
-"build": {
-"runs-on": "ubuntu-latest",
-"steps": [
-{
-"name": "Checkout repository",
-"uses": "actions/checkout@v4"
-},
-{
-"name": "Set up JDK 17",
-"uses": "actions/setup-java@v5",
-"with": {
-"java-version": "17",
-"distribution": "temurin"
-}
-},
-{
-"name": "Setup Gradle",
-"uses": "gradle/actions/setup-gradle@v4"
-},
-{
-"name": "Generate Debug Keystore",
-"run": "keytool -genkeypair -noprompt -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname CN=Android"
-},
-{
-"name": "Build Debug APK",
-"run": "gradle assembleDebug"
-},
-{
-"name": "Upload HisabBook APK",
-"uses": "actions/upload-artifact@v4",
-"with": {
-"name": "HisabBook-debug-apk",
-"path": "app/build/outputs/apk/debug/*.apk"
-}
-}
-]
-}
-}
+  "name": "Build HisabBook APK",
+  "on": {
+    "push": {
+      "branches": [
+        "main",
+        "master"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "jobs": {
+    "build": {
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "name": "Checkout repository",
+          "uses": "actions/checkout@v4"
+        },
+        {
+          "name": "Clean Kotlin Files",
+          "run": "perl -ni -e 'print unless index($_, chr(96) x 3) >= 0' app/src/main/java/com/example/*.kt"
+        },
+        {
+          "name": "Set up JDK 17",
+          "uses": "actions/setup-java@v5",
+          "with": {
+            "java-version": "17",
+            "distribution": "temurin"
+          }
+        },
+        {
+          "name": "Setup Gradle",
+          "uses": "gradle/actions/setup-gradle@v4"
+        },
+        {
+          "name": "Generate Debug Keystore",
+          "run": "keytool -genkeypair -noprompt -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname CN=Android"
+        },
+        {
+          "name": "Build Debug APK",
+          "run": "gradle assembleDebug"
+        },
+        {
+          "name": "Upload HisabBook APK",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "HisabBook-debug-apk",
+            "path": "app/build/outputs/apk/debug/*.apk"
+          }
+        }
+      ]
+    }
+  }
 }
